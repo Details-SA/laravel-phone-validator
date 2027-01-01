@@ -3,6 +3,7 @@
 namespace DetailsSA\LaravelPhoneValidator\Tests;
 
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 use DetailsSA\LaravelPhoneValidator\Rules\Phone;
 use DetailsSA\LaravelPhoneValidator\Providers\PhoneValidatorServiceProvider;
 use Illuminate\Support\Facades\Validator;
@@ -14,7 +15,7 @@ class PhoneValidationTest extends TestCase
         return [PhoneValidatorServiceProvider::class];
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_correct_ksa_phone_numbers()
     {
         $validNumbers = [
@@ -40,7 +41,7 @@ class PhoneValidationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_invalid_ksa_phone_numbers()
     {
         $invalidNumbers = [
@@ -61,14 +62,14 @@ class PhoneValidationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_numbers_with_plus_sign()
     {
         $rule = new Phone('SA');
         $this->assertFalse($rule->passes('phone', '+966590569908'));
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_numbers_with_spaces()
     {
         $rule = new Phone('SA');
@@ -76,7 +77,7 @@ class PhoneValidationTest extends TestCase
         $this->assertFalse($rule->passes('phone', '966 590569908'));
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_numbers_with_dashes()
     {
         $rule = new Phone('SA');
@@ -84,7 +85,7 @@ class PhoneValidationTest extends TestCase
         $this->assertFalse($rule->passes('phone', '966-59-0569908'));
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_numbers_with_parentheses()
     {
         $rule = new Phone('SA');
@@ -92,14 +93,14 @@ class PhoneValidationTest extends TestCase
         $this->assertFalse($rule->passes('phone', '966(59)0569908'));
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_numbers_with_dots()
     {
         $rule = new Phone('SA');
         $this->assertFalse($rule->passes('phone', '966.590.569.908'));
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_non_numeric_characters()
     {
         $rule = new Phone('SA');
@@ -108,7 +109,7 @@ class PhoneValidationTest extends TestCase
         $this->assertFalse($rule->passes('phone', '966@590569908'));
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_ksa_mobile_numbers_with_all_major_providers()
     {
         // STC prefixes: 50, 53, 55, 56, 59
@@ -143,7 +144,7 @@ class PhoneValidationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_ksa_landline_numbers_for_major_cities()
     {
         $landlineNumbers = [
@@ -164,7 +165,7 @@ class PhoneValidationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_other_country_numbers_when_country_is_specified()
     {
         $nonKsaNumbers = [
@@ -183,7 +184,7 @@ class PhoneValidationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_without_country_code_restriction()
     {
         $internationalNumbers = [
@@ -202,7 +203,7 @@ class PhoneValidationTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_works_with_laravel_validator()
     {
         $validator = Validator::make(
@@ -213,7 +214,7 @@ class PhoneValidationTest extends TestCase
         $this->assertFalse($validator->fails());
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_with_laravel_validator_on_invalid_number()
     {
         $validator = Validator::make(
@@ -224,7 +225,7 @@ class PhoneValidationTest extends TestCase
         $this->assertTrue($validator->fails());
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_error_message()
     {
         $rule = new Phone('SA');
@@ -235,7 +236,7 @@ class PhoneValidationTest extends TestCase
         $this->assertNotEmpty($message);
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_only_digits_format()
     {
         $rule = new Phone('SA');
